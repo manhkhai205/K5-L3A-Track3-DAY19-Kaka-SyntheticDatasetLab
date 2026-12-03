@@ -174,9 +174,9 @@ Mỗi template sinh `TaskSpec` từ `(template_id, seed_public, seed_hidden = se
 
 Cấu hình chi tiết nằm tại [configs/experiment.json](../configs/experiment.json):
 - **Endpoint:** `https://openrouter.ai/api/v1` (gọi qua `openai` Python SDK, đọc key từ biến môi trường `OPENROUTER_API_KEY`).
-- **Model ưu tiên (`primary_model`):** `mistralai/mistral-small-3.1-24b-instruct:free`
-- **Fallback models (khi `primary_model` không khả dụng hoặc hết quota):** `qwen/qwen3-32b:free`, `meta-llama/llama-3.3-70b-instruct:free`, `google/gemma-3-27b-it:free` *(chỉ dùng 1 model xuyên suốt một lần chạy chính để số liệu nhất quán; trước khi chạy gọi `/models` kiểm tra trạng thái `:free` thực tế và ghi chính xác model ID + ngày chạy vào README)*.
-- **Tham số sinh:** `temperature = 0.75`, `max_tokens = 1024`, `timeout_seconds = 60`, `max_retries = 4` với exponential backoff khi gặp HTTP `429`/`5xx`, `request_delay_seconds = 1.5`.
+- **Model ưu tiên (`primary_model`):** `nvidia/nemotron-3.5-lightning:free` *(đã benchmark thực tế trên 3 task mẫu `S2`, `S5`, `M1`: đạt `1/3 PASS` đúng vùng khó giữa, latency trung bình `1.85s`, hỗ trợ tắt reasoning sạch).*
+- **Fallback models (khi `primary_model` không khả dụng hoặc hết quota):** `nvidia/nemotron-3.5-super-vl:free`, `baidu/ernie-5.5-flash-preview:free` *(chỉ dùng 1 model xuyên suốt một lần chạy chính để số liệu nhất quán; trước khi chạy gọi `/models` kiểm tra trạng thái `:free` thực tế và ghi chính xác model ID + ngày chạy vào README)*.
+- **Tham số sinh:** `temperature = 0.75`, `max_tokens = 1536`, `reasoning = {"enabled": false}` (truyền qua `extra_body={"reasoning": or_cfg["reasoning"]}` để tắt reasoning token, tránh lỗi `empty_output` do cạn `max_tokens` trước khi sinh khối ```` ```sql ````), `timeout_seconds = 60`, `max_retries = 4` với exponential backoff khi gặp HTTP `429`/`5xx`, `request_delay_seconds = 1.5`.
 - **Quy trình chạy 2 pha:**
   1. **Pilot (`runs.pilot`):** `9` task (1 seed/template) × `2` lượt = **18 API calls** → lưu `data/pilot_rollouts.jsonl`.
      - Mục tiêu pass rate tổng $p \in [0.25, 0.70]$ để có nhiều task vừa có `PASS` vừa có `FAIL`.
