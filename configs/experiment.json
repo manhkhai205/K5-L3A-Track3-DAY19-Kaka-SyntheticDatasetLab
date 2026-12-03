@@ -1,0 +1,82 @@
+{
+  "project": {
+    "name": "SQLite Order & Warehouse Ops — Synthetic Dataset Lab",
+    "team": [
+      "@manhkhai205",
+      "@ducanh005"
+    ],
+    "language": "vi_prompt_en_schema"
+  },
+  "openrouter": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "primary_model": "mistralai/mistral-small-3.1-24b-instruct:free",
+    "fallback_models": [
+      "qwen/qwen3-32b:free",
+      "meta-llama/llama-3.3-70b-instruct:free",
+      "google/gemma-3-27b-it:free"
+    ],
+    "temperature": 0.75,
+    "max_tokens": 1024,
+    "timeout_seconds": 60,
+    "max_retries": 4,
+    "backoff_base_seconds": 2.0,
+    "request_delay_seconds": 1.5
+  },
+  "runs": {
+    "pilot": {
+      "seeds_per_template": 1,
+      "rollouts_per_task": 2,
+      "expected_tasks": 9,
+      "expected_calls": 18
+    },
+    "main": {
+      "seeds_per_template": 3,
+      "rollouts_per_task": 4,
+      "expected_tasks": 27,
+      "expected_calls": 108
+    },
+    "budget_safe_50rpd": {
+      "seeds_per_template": 2,
+      "rollouts_per_task": 2,
+      "expected_tasks": 18,
+      "expected_calls": 36,
+      "note": "Preset dự phòng nếu tài khoản OpenRouter bị giới hạn 50 RPD"
+    }
+  },
+  "environment": {
+    "base_seed": 1900,
+    "hidden_seed_offset": 10000,
+    "sample_rows_in_prompt": 3,
+    "templates_select": [
+      "S1_revenue_left_join",
+      "S2_top_k_category_window",
+      "S3_above_city_avg_cte",
+      "S4_monthly_running_total",
+      "S5_low_stock_pending_antijoin"
+    ],
+    "templates_mutation": [
+      "M1_cancel_overdue_restock",
+      "M2_discount_unsold_category",
+      "M3_prune_zero_stock_safe",
+      "M4_vip_tier_pending_discount"
+    ]
+  },
+  "verifier": {
+    "active_version": "v2",
+    "float_round_digits": 2,
+    "sqlite_progress_handler_steps": 1000000,
+    "require_single_sql_block": true,
+    "check_hidden_snapshot": true,
+    "enforce_read_only_on_select": true,
+    "check_full_db_diff_on_mutation": true
+  },
+  "paths": {
+    "pilot_rollouts": "data/pilot_rollouts.jsonl",
+    "raw_rollouts": "data/raw_rollouts.jsonl",
+    "dataset_sft": "data/dataset_sft.jsonl",
+    "dataset_dpo": "data/dataset_dpo.jsonl",
+    "rejected_examples": "data/rejected_examples.jsonl",
+    "redteam_report": "data/redteam_report.json",
+    "stats_summary": "data/stats_summary.json"
+  }
+}
