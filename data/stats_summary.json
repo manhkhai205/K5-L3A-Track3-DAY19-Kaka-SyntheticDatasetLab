@@ -1,0 +1,205 @@
+{
+  "generated_at_utc": "2026-12-03T13:15:49Z",
+  "source_raw_path": "data/raw_rollouts.jsonl",
+  "models_used": [
+    "nvidia/nemotron-3.5-lightning:free"
+  ],
+  "temperatures_used": [
+    0.75
+  ],
+  "verifier_versions_used": [
+    "v2"
+  ],
+  "counts": {
+    "total_tasks": 18,
+    "select_tasks": 10,
+    "mutation_tasks": 8,
+    "total_rollouts": 36,
+    "api_errors": 0,
+    "valid_rollouts": 36,
+    "total_pass": 22,
+    "total_fail_non_api": 14,
+    "total_fail_all": 14,
+    "pass_rate_valid": 0.6111,
+    "pass_rate_overall": 0.6111,
+    "tasks_any_pass": 14,
+    "tasks_mixed": 6,
+    "tasks_all_pass": 8,
+    "tasks_all_fail": 4,
+    "tasks_no_valid_rollouts": 0
+  },
+  "datasets": {
+    "sft_raw_pass_count": 22,
+    "sft_deduped_count": 20,
+    "sft_duplicates_removed": 2,
+    "dpo_pairs_count": 6,
+    "dpo_tasks_covered": 6,
+    "rejected_examples_count": 14
+  },
+  "fail_reason_counts": {
+    "syntax_error": 5,
+    "wrong_result_snapshot_a": 5,
+    "db_diff_mismatch_a": 3,
+    "wrong_result_snapshot_b": 1
+  },
+  "by_task_type": {
+    "select": {
+      "tasks": 10,
+      "total_rollouts": 20,
+      "valid_rollouts": 20,
+      "api_errors": 0,
+      "pass": 13,
+      "fail_non_api": 7,
+      "pass_rate_valid": 0.65
+    },
+    "mutation": {
+      "tasks": 8,
+      "total_rollouts": 16,
+      "valid_rollouts": 16,
+      "api_errors": 0,
+      "pass": 9,
+      "fail_non_api": 7,
+      "pass_rate_valid": 0.5625
+    }
+  },
+  "by_template": {
+    "M1_cancel_overdue_restock": {
+      "task_type": "mutation",
+      "tasks": 2,
+      "total_rollouts": 4,
+      "valid_rollouts": 4,
+      "api_errors": 0,
+      "pass": 0,
+      "fail_non_api": 4,
+      "tasks_any_pass": 0,
+      "tasks_mixed": 0,
+      "tasks_all_pass": 0,
+      "tasks_all_fail": 2,
+      "pass_rate_valid": 0.0
+    },
+    "M2_discount_unsold_category": {
+      "task_type": "mutation",
+      "tasks": 2,
+      "total_rollouts": 4,
+      "valid_rollouts": 4,
+      "api_errors": 0,
+      "pass": 4,
+      "fail_non_api": 0,
+      "tasks_any_pass": 2,
+      "tasks_mixed": 0,
+      "tasks_all_pass": 2,
+      "tasks_all_fail": 0,
+      "pass_rate_valid": 1.0
+    },
+    "M3_prune_zero_stock_safe": {
+      "task_type": "mutation",
+      "tasks": 2,
+      "total_rollouts": 4,
+      "valid_rollouts": 4,
+      "api_errors": 0,
+      "pass": 2,
+      "fail_non_api": 2,
+      "tasks_any_pass": 1,
+      "tasks_mixed": 0,
+      "tasks_all_pass": 1,
+      "tasks_all_fail": 1,
+      "pass_rate_valid": 0.5
+    },
+    "M4_vip_tier_pending_discount": {
+      "task_type": "mutation",
+      "tasks": 2,
+      "total_rollouts": 4,
+      "valid_rollouts": 4,
+      "api_errors": 0,
+      "pass": 3,
+      "fail_non_api": 1,
+      "tasks_any_pass": 2,
+      "tasks_mixed": 1,
+      "tasks_all_pass": 1,
+      "tasks_all_fail": 0,
+      "pass_rate_valid": 0.75
+    },
+    "S1_revenue_left_join": {
+      "task_type": "select",
+      "tasks": 2,
+      "total_rollouts": 4,
+      "valid_rollouts": 4,
+      "api_errors": 0,
+      "pass": 4,
+      "fail_non_api": 0,
+      "tasks_any_pass": 2,
+      "tasks_mixed": 0,
+      "tasks_all_pass": 2,
+      "tasks_all_fail": 0,
+      "pass_rate_valid": 1.0
+    },
+    "S2_top_k_category_window": {
+      "task_type": "select",
+      "tasks": 2,
+      "total_rollouts": 4,
+      "valid_rollouts": 4,
+      "api_errors": 0,
+      "pass": 4,
+      "fail_non_api": 0,
+      "tasks_any_pass": 2,
+      "tasks_mixed": 0,
+      "tasks_all_pass": 2,
+      "tasks_all_fail": 0,
+      "pass_rate_valid": 1.0
+    },
+    "S3_above_city_avg_cte": {
+      "task_type": "select",
+      "tasks": 2,
+      "total_rollouts": 4,
+      "valid_rollouts": 4,
+      "api_errors": 0,
+      "pass": 2,
+      "fail_non_api": 2,
+      "tasks_any_pass": 2,
+      "tasks_mixed": 2,
+      "tasks_all_pass": 0,
+      "tasks_all_fail": 0,
+      "pass_rate_valid": 0.5
+    },
+    "S4_monthly_running_total": {
+      "task_type": "select",
+      "tasks": 2,
+      "total_rollouts": 4,
+      "valid_rollouts": 4,
+      "api_errors": 0,
+      "pass": 1,
+      "fail_non_api": 3,
+      "tasks_any_pass": 1,
+      "tasks_mixed": 1,
+      "tasks_all_pass": 0,
+      "tasks_all_fail": 1,
+      "pass_rate_valid": 0.25
+    },
+    "S5_low_stock_pending_antijoin": {
+      "task_type": "select",
+      "tasks": 2,
+      "total_rollouts": 4,
+      "valid_rollouts": 4,
+      "api_errors": 0,
+      "pass": 2,
+      "fail_non_api": 2,
+      "tasks_any_pass": 2,
+      "tasks_mixed": 2,
+      "tasks_all_pass": 0,
+      "tasks_all_fail": 0,
+      "pass_rate_valid": 0.5
+    }
+  },
+  "latency_sec": {
+    "avg": 2.917,
+    "median": 2.221,
+    "min": 1.077,
+    "max": 15.281
+  },
+  "output_files": {
+    "dataset_sft": "data/dataset_sft.jsonl",
+    "dataset_dpo": "data/dataset_dpo.jsonl",
+    "rejected_examples": "data/rejected_examples.jsonl",
+    "stats_summary": "data/stats_summary.json"
+  }
+}
