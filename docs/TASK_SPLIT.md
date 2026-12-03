@@ -58,13 +58,13 @@ Gắn trực tiếp với tiêu chí **Số liệu** và **Ý tưởng & giới 
 
 ---
 
-## 3. Lộ trình đồng bộ 3 mốc (trước hạn nộp 12:45–13:00)
+## 3. Lộ trình đồng bộ 3 mốc (hạn nộp 23:59)
 
 | Mốc thời gian | Hoạt động đồng bộ | Kết quả cần đạt |
 |---|---|---|
-| **Sync 1 (~12:25)** | `@manhkhai205` đẩy `feat/env-verifier`; `@ducanh005` đẩy `feat/gen-stats` | - `verify_all_references()` đạt 100% PASS trên 27 task.<br>- `redteam.py` xuất `data/redteam_report.json` cho thấy v1 lọt lỗi và v2 chặn đúng.<br>- `generator.py --mock` + `stats.py` chạy thông từ đầu tới cuối; API key OpenRouter đã verify gọi được model `:free`. |
-| **Sync 2 (~12:35)** | Merge 2 nhánh vào `main`, chạy **Pilot** (18 calls) → đánh giá → chạy **Main** | - Kiểm tra pass rate $p$ ở Pilot (nếu $p > 0.85$ hoặc $p < 0.15$ thì chỉnh nhanh trước khi chạy Main).<br>- Chạy Main Run (108 calls, hoặc `budget_safe_50rpd` 36 calls nếu gặp giới hạn 50 RPD), xuất đủ 4 file JSONL và `stats_summary.json`. |
-| **Sync 3 (~12:45–12:55)** | Rà soát & Nộp bài | - Cả 2 cùng chấm tay nhanh 10–15 mẫu kiểm tra verifier.<br>- Cập nhật số liệu thật vào `SUBMISSION_README.md` → chép đè sang `README.md`.<br>- Chạy lại lệnh kiểm tra tái lập (`stats.py`, `redteam.py`), kiểm tra `git status` không sót key `.env`, push lên GitHub `main`. |
+| **Sync 1 (trước 17:00)** | `@manhkhai205` đẩy `feat/env-verifier`; `@ducanh005` đẩy `feat/gen-stats` | - `verify_all_references()` đạt 100% PASS trên 27 task.<br>- `redteam.py` xuất `data/redteam_report.json` cho thấy v1 lọt lỗi và v2 chặn đúng.<br>- `generator.py --mock` + `stats.py` chạy thông từ đầu tới cuối; API key OpenRouter đã verify gọi được model `:free`. |
+| **Sync 2 (19:30–21:00)** | Merge 2 nhánh vào `main`, chạy **Pilot** (18 calls) → đánh giá → chạy **Main** | - Kiểm tra pass rate $p$ ở Pilot (nếu $p > 0.85$ hoặc $p < 0.15$ thì chỉnh nhanh trước khi chạy Main).<br>- Chạy Main Run (108 calls, hoặc `budget_safe_50rpd` 36 calls nếu gặp giới hạn 50 RPD), xuất đủ 4 file JSONL và `stats_summary.json`. |
+| **Sync 3 (21:30–23:30, chừa buffer trước 23:59)** | Rà soát & Nộp bài | - Cả 2 cùng chấm tay nhanh 10–15 mẫu kiểm tra verifier.<br>- Cập nhật số liệu thật vào `SUBMISSION_README.md` → chép đè sang `README.md`.<br>- Chạy lại lệnh kiểm tra tái lập (`stats.py`, `redteam.py`), kiểm tra `git status` không sót key `.env`, push lên GitHub `main`. |
 
 ---
 
