@@ -7,7 +7,10 @@ from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
 
-import httpx
+try:
+    import httpx
+except ImportError:  # openai >= 3.x bundles httpx2 instead of httpx
+    import httpx2 as httpx  # type: ignore[no-redef]
 import pytest
 from openai import AuthenticationError, InternalServerError, RateLimitError
 
