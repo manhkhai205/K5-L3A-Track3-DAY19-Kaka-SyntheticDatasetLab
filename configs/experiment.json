@@ -9,14 +9,16 @@
   },
   "openrouter": {
     "base_url": "https://openrouter.ai/api/v1",
-    "primary_model": "mistralai/mistral-small-3.1-24b-instruct:free",
+    "primary_model": "nvidia/nemotron-3.5-lightning:free",
     "fallback_models": [
-      "qwen/qwen3-32b:free",
-      "meta-llama/llama-3.3-70b-instruct:free",
-      "google/gemma-3-27b-it:free"
+      "nvidia/nemotron-3.5-super-vl:free",
+      "baidu/ernie-5.5-flash-preview:free"
     ],
     "temperature": 0.75,
-    "max_tokens": 1024,
+    "max_tokens": 1536,
+    "reasoning": {
+      "enabled": false
+    },
     "timeout_seconds": 60,
     "max_retries": 4,
     "backoff_base_seconds": 2.0,
